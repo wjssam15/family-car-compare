@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패밀리카 비교</title>
+<meta name="claude:search" content="패밀리카 후보 8종(쏘렌토 하이브리드, 팰리세이드 하이브리드, 그랑 콜레오스, 필랑트, 뷰익 엘렉트라 E7, 렉스턴 PHEV, 그랜저 하이브리드, K8 하이브리드)을 가격, 제원, 주행감, AS, 생산지, 육아 적합도로 비교하는 페이지. 기준별 가중치를 움직이면 순위가 바뀌고, 시승기와 리뷰 기록이 주기적으로 추가된다. 자동차 구매 가이드, 신차 비교표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f0);--mute:light-dark(#5c5c58,#a8a8a2);--line:light-dark(#d9d9d5,#2e2e2c);--soft:light-dark(#f1f1ee,#1a1a19);--red:light-dark(#e4002b,#ff4d5e);--ok:light-dark(#0a7d4f,#3ccf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:3px solid var(--ink)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:20px;margin:0}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+small,.mute{color:var(--mute);font-size:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);font-size:15px;white-space:nowrap}
+.nav a{text-decoration:none;flex:none}.nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:20px}
+.facts div{padding:12px 12px 4px 0}.facts b{display:block;font-size:26px;line-height:1.1}
+.rank{background:var(--soft);padding:20px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row .bar{height:18px;background:var(--line);position:relative}
+.row .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.row.top .bar i{background:var(--red)}
+.row .n{font-weight:600;font-size:15px}.row .s{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin-top:16px}
+@media(max-width:480px){.w{grid-template-columns:minmax(0,1fr)}}
+.w label{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.4em;align-items:center;gap:8px;font-size:14px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:6px solid var(--ink);padding-top:12px}.steps div.hot{border-color:var(--red)}
+.steps b{font-size:19px;display:block;margin-bottom:4px}
+.cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:20px}
+@media(max-width:900px){.cars{grid-template-columns:minmax(0,1fr)}}
+.car{border-top:3px solid var(--ink);padding-top:14px}
+.car header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--ink);margin:6px 6px 0 0}
+.tag.r{border-color:var(--red);color:var(--red)}.tag.g{border-color:var(--ok);color:var(--ok)}
+.price{font-size:22px;font-weight:700;margin:8px 0 2px}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:15px}
+@media(max-width:480px){.pc{grid-template-columns:minmax(0,1fr)}}
+.pc ul{margin:4px 0;padding-left:18px}.pc h4{margin:6px 0 0;font-size:15px}
+.fam{background:var(--soft);padding:10px 14px;font-size:15px;margin-top:10px}
+.td{font-size:15px;margin-top:8px}
+.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px;margin-top:10px;font-size:13px}
+.sc span{display:block;height:6px;background:var(--line);margin-top:3px;position:relative}.sc span i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody th{white-space:nowrap}
+.size .row{grid-template-columns:7.5em minmax(0,1fr) 4.5em}
+.size .bar i.wb{background:var(--red);height:6px;top:auto;bottom:-8px}
+.size .row{padding-bottom:14px}
+.rev{display:grid;gap:0}
+.rev article{display:grid;grid-template-columns:6.5em 8em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:600px){.rev article{grid-template-columns:minmax(0,1fr);gap:2px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{min-height:38px;font-size:14px;padding:0 12px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk{columns:2 320px;column-gap:40px;font-size:15px}
+.chk li{break-inside:avoid;margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="nav" aria-label="섹션"><a href="#top">결론</a><a href="#now">지금 할 일</a><a href="#cars">차량별 상세</a><a href="#table">비교표</a><a href="#size">크기</a><a href="#reviews">시승기·리뷰</a><a href="#check">시승 체크리스트</a><a href="#log">업데이트 기록</a></nav>
+
+<section class="band" id="top" style="border-top:0">
+<div class="in hero">
+<div>
+<h1>아이 둘 패밀리카라면 하이브리드 SUV. 쏘렌토가 기본값이고, 주행감은 그랑 콜레오스로 확인하세요.</h1>
+<p class="lede">아이 둘을 키우는 집의 <b>메인 패밀리카</b>를 고르는 기준으로 정리했습니다. 2열에 카시트 두 개, 트렁크에 유모차가 들어가야 하니 세단보다 SUV가 맞습니다. 쉐보레 같은 단단한 주행감, 탄탄한 AS, 중국산 회피를 함께 따지면 결론은 이렇습니다.</p>
+<p><b>1순위 쏘렌토 HEV</b>: AS, 잔존가치, 검증된 품질이 가장 낫습니다. 주행감이 조금 물렁한 게 약점입니다.<br>
+<b>예산이 되면 팰리세이드 HEV</b>: 아이들이 크고 어른까지 6~7명이 함께 타는 10년을 생각하면 가장 여유롭습니다.<br>
+<b>주행감 후보 그랑 콜레오스 HEV</b>: 국내(부산)에서 만들고 세팅이 단단하다는 평이 많지만, 플랫폼과 하이브리드 기술이 지리(중국)에서 왔습니다.<br>
+<b>보류할 차</b>: 엘렉트라 E7은 중국에서 만들고, 렉스턴 PHEV는 아직 출시 전입니다. 시승기가 쌓이면 이 페이지가 자동으로 추적합니다.</p>
+<div class="facts">
+<div><b id="f-days">—</b><small>하이브리드 개소세 감면 종료까지 (12/31 출고 기준)</small></div>
+<div><b>최대 약 100만원</b><small>감면이 끝나면 하이브리드 값이 오르는 폭</small></div>
+<div><b>카시트 2개</b><small>2열 카시트 두 개와 트렁크 유모차가 기준</small></div>
+</div>
+</div>
+<div class="rank" aria-labelledby="rank-h">
+<h3 id="rank-h">내 기준으로 순위 매기기</h3>
+<small>기준별 중요도를 움직여 보세요. 점수는 공개 자료와 시승 평을 바탕으로 한 Claude의 주관 평가(10점 만점)이고, 새 시승기가 나오면 함께 갱신됩니다.</small>
+<div id="rank" style="margin-top:10px"></div>
+<div class="w" id="weights"></div>
+<div class="btns"><button type="button" id="preset-me">내 성향(주행감·AS·비중국)</button><button type="button" id="preset-money">가성비 우선</button><button type="button" id="preset-even">모두 같게</button></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="now">
+<div class="in">
+<h2>올해 안에 정할 것과 미룰 수 있는 것</h2>
+<p class="mute">급하게 사서 100만원 아끼는 것보다, 10년 탈 차를 제대로 고르는 게 더 큽니다. 두 갈래 중 하나를 고르면 됩니다.</p>
+<div class="steps">
+<div class="hot"><b>A. 12월 안에 출고 (쏘렌토·그랜저·K8·그랑 콜레오스 HEV)</b>하이브리드 개별소비세 감면은 <b>계약일이 아니라 공장 반출일</b> 기준입니다. 연장안은 11월 말 위원회 대안에서 빠졌다는 보도가 있으니, 12월 31일 전에 나올 수 있는 <b>재고차</b>인지 대리점에 먼저 물어보세요. 연말 재고 할인까지 더하면 이득이 큽니다.</div>
+<div><b>B. 봄까지 기다리기 (렉스턴·E7 비교 후)</b>렉스턴 PHEV는 2027년 1월 출시 예정이고, E7은 막 출고를 시작했습니다. 실사용 후기와 초기 결함 소식은 3~5월쯤 쌓입니다. 당장 급하지 않다면 기다릴 만합니다. PHEV는 하이브리드 개소세 감면과 관계없이 별도 혜택을 받습니다(계약 전 확인).</div>
+<div><b>타던 차 처리</b>오래된 차에 큰 수리비가 예상된다면, 수리하고 1년 더 타는 것보다 <b>수리하지 말고 새 차 계약 시점에 내차팔기 견적을 2~3곳에서 받는 것</b>이 대체로 낫습니다. 수리가 필요한 부분은 매입 협상 때 숨기지 말고 반영하세요.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="cars">
+<div class="in">
+<h2>차량별 상세</h2>
+<p class="mute">가격은 세제혜택을 반영한 트림별 시작가~최상위가입니다. 기준 시점이 다른 자료가 섞여 있으니 계약 전 공식 견적으로 확인하세요. "중국 연관"은 생산지, 플랫폼, 파워트레인 출처를 뜻합니다.</p>
+<div class="chips" id="chips" role="group" aria-label="차종 필터"></div>
+<div class="cars" id="carlist"></div>
+</div>
+</section>
+
+<section class="band" id="table">
+<div class="in">
+<h2>한 줄씩 나란히 보기</h2>
+<div class="scroll"><table class="stack" id="cmp"></table></div>
+</div>
+</section>
+
+<section class="band" id="size">
+<div class="in">
+<h2>크기: 팰리세이드만 한 체급 위, 나머지는 비슷</h2>
+<p class="mute">검은 막대는 전장, 빨간 선은 휠베이스(2열 공간에 직결)입니다. 4.8m대 중형 SUV면 카시트 두 개와 유모차는 충분합니다. 3열은 팰리세이드만 상시로 쓸 만합니다.</p>
+<div class="size" id="sizes"></div>
+</div>
+</section>
+
+<section class="band" id="reviews">
+<div class="in">
+<h2>시승기·리뷰 기록</h2>
+<p class="mute">매주 새 시승기, 가격 변동, 리콜 소식을 찾아 이 목록에 자동으로 추가합니다. 요약은 원문을 읽고 새로 쓴 것이며, 원문 링크를 함께 둡니다.</p>
+<div class="chips" id="rchips" role="group" aria-label="리뷰 필터"></div>
+<div class="rev" id="revlist"></div>
+</div>
+</section>
+
+<section class="band" id="check">
+<div class="in">
+<h2>시승할 때 이것만 확인하세요</h2>
+<p class="mute">단단한 하체에 익숙하다면, 아래 항목에서 차이가 가장 크게 느껴집니다. 같은 날 같은 코스로 두 대를 연달아 타는 게 가장 정확합니다.</p>
+<ol class="chk">
+<li><b>고속 차선 변경</b>: 100km/h 근처에서 차선을 바꿀 때 뒤가 한 번 더 출렁이는지(쏘렌토 체크 포인트)</li>
+<li><b>과속방지턱 뒤 진동</b>: 넘은 뒤 한 번에 멈추는지, 두세 번 흔들리는지</li>
+<li><b>스티어링 무게</b>: 고속에서 핸들이 묵직해지는지, 중심이 또렷한지</li>
+<li><b>하이브리드 전환</b>: 저속에서 엔진이 켜지고 꺼질 때 울컥임과 소음</li>
+<li><b>브레이크 감</b>: 회생제동이 섞일 때 밟는 양과 서는 힘이 일정한지</li>
+<li><b>2열 카시트</b>: 실제 카시트(또는 전시장 카시트)를 ISOFIX에 두 개 걸어 보고, 가운데에 어른이 앉을 수 있는지</li>
+<li><b>뒷문 개방 각도와 지붕 높이</b>: 아기를 안고 허리를 숙여 카시트에 앉힐 때 머리가 닿는지(필랑트처럼 지붕이 낮은 차는 꼭 확인)</li>
+<li><b>트렁크</b>: 접은 유모차와 장바구니가 동시에 들어가는지, 바닥 높이가 높지 않은지</li>
+<li><b>2열 송풍구·햇빛가리개</b>: 여름에 아기를 태운다면 뒷좌석 냉방이 중요</li>
+<li><b>가까운 서비스센터</b>: 집이나 회사에서 차로 15분 안에 브랜드 정비소가 있는지</li>
+<li><b>PHEV라면 충전</b>: 집이나 회사 주차장에 완속 충전기가 있는지. 충전 못 하면 PHEV 장점이 크게 줄어듭니다</li>
+<li><b>출고 일정</b>: 하이브리드는 12/31 반출 가능 여부, 그 외에는 대기 기간</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="log">
+<div class="in">
+<h2>업데이트 기록</h2>
+<p class="mute">마지막 갱신: <b id="updated">—</b>. 이 페이지는 매주 월요일 아침 자동으로 최신 정보를 찾아 고칩니다. 직접 본 시승기 링크를 Claude에게 주면 바로 추가합니다.</p>
+<div class="rev" id="changelog"></div>
+<footer style="margin-top:24px"><p>주요 출처: 각 제조사 공식 페이지와 가격표, 오토트리뷴, 오토뷰, 뉴스와이, 지디넷코리아, 이코노미스트, 겟차, 카눈 등. 점수와 요약은 Claude의 판단이며 제조사나 매체의 평가가 아닙니다. 최종 가격·보증·출고 일정은 반드시 전시장 견적으로 확인하세요.</p></footer>
+</div>
+</section>
+
+<script type="application/json" id="data">
+{
+"updated": "2026-12-13",
+"criteria": [
+ {"k":"drive","n":"주행 안정감"},{"k":"as","n":"AS·정비망"},{"k":"nonCN","n":"중국 연관 적음"},{"k":"space","n":"공간·육아"},
+ {"k":"price","n":"가격 부담"},{"k":"eco","n":"연료비"},{"k":"resale","n":"잔존가치"},{"k":"mature","n":"검증된 정도"}
+],
+"presets": {
+ "me": {"drive":5,"as":4,"nonCN":4,"space":4,"price":2,"eco":2,"resale":2,"mature":3},
+ "money": {"drive":2,"as":3,"nonCN":2,"space":3,"price":5,"eco":4,"resale":3,"mature":2},
+ "even": {"drive":3,"as":3,"nonCN":3,"space":3,"price":3,"eco":3,"resale":3,"mature":3}
+},
+"cars": [
+ {"id":"sorento","name":"쏘렌토 하이브리드","short":"쏘렌토 HEV","maker":"기아","type":"중형 SUV · HEV","status":"판매 중 (2027년형)","price":"3,963만~5,211만원","priceMin":3963,
+  "power":"1.6 터보 하이브리드, 시스템 235마력","eff":"복합 최대 15.7km/L","dims":[4815,1900,1695,2815],"seats":"5·6·7인승","made":"국내 생산 (기아)","china":"없음",
+  "service":"오토큐 포함 전국 최다 정비망. 부품 수급 빠름","warranty":"일반 3년/6만km, 하이브리드 전용부품 10년/20만km",
+  "drive":"승차감 위주의 부드러운 세팅. 고속 안정감은 무난하지만 큰 요철 뒤 뒤쪽 출렁임을 지적하는 평이 있음",
+  "pros":["AS·부품·정비 비용 부담이 가장 적음","중고차 값이 가장 잘 방어됨","하이브리드 연비와 2열 공간의 균형","6인승 독립 시트로 카시트 두 개 배치가 편함"],
+  "cons":["쉐보레보다 물렁한 하체감","2020년 출시 플랫폼이라 다음 세대 교체를 앞둠","인기 트림은 출고 대기가 있을 수 있음"],
+  "family":"카시트 2개 + 유모차 무난. 6인승이면 2열 가운데 통로로 3열 접근 가능. 지금 기준 가장 실패 확률이 낮은 선택.",
+  "testdrive":"그랑 콜레오스와 같은 날 연달아 타보고, 방지턱 뒤 출렁임 차이를 직접 비교",
+  "s":{"drive":6,"as":10,"nonCN":10,"space":8,"price":7,"eco":8,"resale":10,"mature":9}},
+ {"id":"palisade","name":"팰리세이드 하이브리드","short":"팰리세이드 HEV","maker":"현대","type":"대형 SUV · HEV","status":"판매 중 (2027년형)","price":"5,077만~6,367만원 (9인승, 하이루프 제외)","priceMin":5077,
+  "power":"2.5 터보 하이브리드, 시스템 334마력","eff":"복합 14.1km/L (7인승 2WD 18인치)","dims":[5060,1980,1805,2970],"seats":"7·9인승","made":"국내 생산 (현대)","china":"없음",
+  "service":"블루핸즈 포함 전국 최다 정비망","warranty":"일반 3년/6만km, 하이브리드 전용부품 10년/20만km",
+  "drive":"차체가 크고 무거워 고속에서 묵직하고 차분함. 2.5 터보 하이브리드라 힘 여유가 큼",
+  "pros":["3열까지 실사용 가능한 유일한 후보","덩치 대비 연비가 좋음","조부모님과 함께 6~7명 이동 가능"],
+  "cons":["시작가가 다른 후보보다 1천만원가량 높음","주차·골목에서 부담되는 크기","인기 차라 출고 대기 가능"],
+  "family":"아이 둘이 초등학생이 될 때까지 가장 여유로움. 2열 캡틴 시트면 카시트 두 개를 따로 두어 싸움 방지.",
+  "testdrive":"집과 회사 주차장 폭에 맞는지, 아파트 지하 주차장 진입이 편한지 먼저 확인",
+  "s":{"drive":7,"as":10,"nonCN":10,"space":10,"price":4,"eco":6,"resale":9,"mature":8}},
+ {"id":"koleos","name":"그랑 콜레오스 E-Tech 하이브리드","short":"그랑 콜레오스","maker":"르노코리아","type":"중형 SUV · HEV","status":"판매 중 (2027년형, 9월 출시)","price":"3,906만~4,575만원","priceMin":3906,
+  "power":"1.5 터보 하이브리드, 시스템 245마력","eff":"복합 15.0~15.7km/L","dims":[4780,1880,1680,2820],"seats":"5인승","made":"국내 생산 (부산공장)","china":"플랫폼(CMA)과 하이브리드 시스템이 지리(Geely)·볼보 계열",
+  "service":"르노코리아 직영·협력 정비망. 현대기아보다 적어 거주지 근처 확인 필요","warranty":"계약 시 확인 (하이브리드 배터리 보증 별도)",
+  "drive":"유럽식으로 단단하고 고속 직진성이 좋다는 평이 많아 쉐보레 감각에 가장 가까운 후보",
+  "pros":["후보 중 시작가가 가장 낮음","단단한 하체와 차분한 고속 주행","2열 무릎 공간과 트렁크가 넉넉함","국내 생산이라 부품 수급이 수입차보다 나음"],
+  "cons":["핵심 기술이 지리 계열이라 '중국차 싫다'는 기준에 일부 걸림","중고 시세가 현대기아보다 약함","정비망이 상대적으로 적음"],
+  "family":"5인승 전용이지만 4인 가족에 충분. 2열 바닥이 평평해 가운데 자리도 쓸 만함.",
+  "testdrive":"쏘렌토와 같은 코스로 고속 차선 변경, 방지턱을 비교. 저속 하이브리드 전환 울컥임 확인",
+  "s":{"drive":8,"as":6,"nonCN":5,"space":8,"price":9,"eco":7,"resale":6,"mature":7}},
+ {"id":"filante","name":"필랑트 E-Tech 하이브리드","short":"필랑트","maker":"르노코리아","type":"준대형 쿠페형 크로스오버 · HEV","status":"판매 중 (2027년형)","price":"4,395만~5,294만원","priceMin":4395,
+  "power":"1.5 터보 하이브리드, 시스템 250마력","eff":"복합 15.1km/L","dims":[4915,1890,1635,2820],"seats":"5인승","made":"국내 생산 (부산공장)","china":"그랑 콜레오스와 같은 지리 CMA 플랫폼·하이브리드 시스템",
+  "service":"르노코리아 정비망 (그랑 콜레오스와 동일)","warranty":"계약 시 확인",
+  "drive":"시승기에서 조향 완성도와 고속 안정성을 장점으로 꼽음. 지붕이 낮아 무게중심도 낮음",
+  "pros":["세단과 SUV 중간의 낮고 안정적인 자세","트렁크 633L로 넉넉함","디자인 차별성"],
+  "cons":["지붕이 낮아 아이 태우고 내릴 때 허리를 더 숙여야 함","그랑 콜레오스보다 500만원가량 비쌈","출시 초기 판매 후 감소세라 중고 시세 불확실"],
+  "family":"카시트 장착은 가능하지만 SUV보다 불편. 육아 기간에는 그랑 콜레오스가 더 실용적.",
+  "testdrive":"아기 카시트를 안고 2열에 앉히는 동작을 직접 해볼 것",
+  "s":{"drive":8,"as":6,"nonCN":5,"space":7,"price":7,"eco":7,"resale":5,"mature":6}},
+ {"id":"electra","name":"뷰익 엘렉트라 E7","short":"엘렉트라 E7","maker":"뷰익 (한국GM 수입)","type":"중형 SUV · PHEV","status":"판매 시작 (11월 계약)","price":"4,360만~5,299만원 (옵션 없는 트림 단일가)","priceMin":4360,
+  "power":"1.5 자연흡기 + 165kW 모터 플러그인 하이브리드","eff":"전기 주행 80km(19.7kWh) / 126km(31.7kWh), 총 1,000km 이상. 복합연비 국내 공인 미공개","dims":[4850,1910,1675,2850],"seats":"5인승","made":"중국 생산 (상하이GM)","china":"중국에서 만들어 수입",
+  "service":"쉐보레·캐딜락과 같은 한국GM 정비망(115곳 이상). 직영 서비스센터 매각 논란은 지켜볼 필요","warranty":"일반 3년/6만km, 고전압 부품 8년/16만km",
+  "drive":"CDC 가변 서스펜션. 언론 평은 승차감과 실내 고급감 위주이고, 주행감에 대한 독립 시승 평가는 아직 적음",
+  "pros":["충전하면 출퇴근을 거의 전기로","2열 편의 장비(냉온장고 등)가 풍부","같은 가격대에서 실내 고급감"],
+  "cons":["중국 생산","신규 브랜드라 중고 시세 예측 어려움","집·회사 충전 못 하면 장점 반감","중국 현지에서 초기 결함 이야기가 있었다는 언급(국내 사례는 미확인)"],
+  "family":"2열 공간은 넉넉함. 충전 환경이 있으면 유지비가 가장 낮을 수 있음.",
+  "testdrive":"쉐보레 감각을 기대한다면 고속 핸들 무게와 하체 감각이 실제로 비슷한지 확인. 충전기 설치 가능 여부 먼저",
+  "s":{"drive":7,"as":5,"nonCN":1,"space":8,"price":7,"eco":9,"resale":3,"mature":3}},
+ {"id":"rexton","name":"KGM 렉스턴 PHEV (신형)","short":"렉스턴 PHEV","maker":"KGM","type":"중형 SUV · PHEV","status":"2027년 1월 출시 예정","price":"미정 (업계 전망 4천만원대 초중반)","priceMin":4300,
+  "power":"1.5 터보 플러그인 하이브리드 (18.4/32.4kWh)","eff":"전기 주행 최대 141km, 총 1,191km (회사 발표)","dims":[4810,1925,0,2800],"seats":"5·7인승","made":"국내 생산 (평택)","china":"PHEV 1단 변속기를 체리(Chery)와 공동 개발",
+  "service":"KGM 정비망. 현대기아보다 적음","warranty":"미정",
+  "drive":"기존 렉스턴의 프레임 바디를 버리고 모노코크로 바뀜. 주행감은 출시 후 시승기로 확인해야 함",
+  "pros":["전기 주행거리가 후보 중 가장 김","7인승 선택 가능","국내 생산"],
+  "cons":["완전 신차라 초기 품질이 검증 전","파워트레인 일부가 체리와 협업","가격·보증 미정"],
+  "family":"제원상으로는 쏘렌토급. 출시 후 3~4개월 실사용 후기를 보고 판단하는 게 안전.",
+  "testdrive":"1월 출시 후 전시차가 들어오면 2열 카시트, 3열 실사용성 확인",
+  "s":{"drive":6,"as":6,"nonCN":4,"space":8,"price":7,"eco":8,"resale":5,"mature":2}},
+ {"id":"grandeur","name":"그랜저 하이브리드","short":"그랜저 HEV","maker":"현대","type":"준대형 세단 · HEV","status":"판매 중 (2027년형)","price":"4,833만~5,989만원 (자료에 따라 4,721만원부터)","priceMin":4833,
+  "power":"1.6 터보 하이브리드, 시스템 230마력","eff":"복합 18.4km/L (18인치)","dims":[5035,1880,1460,2895],"seats":"5인승","made":"국내 생산 (현대)","china":"없음",
+  "service":"전국 최다 정비망","warranty":"일반 3년/6만km, 하이브리드 전용부품 10년/20만km",
+  "drive":"낮은 무게중심의 세단이라 고속 안정감과 정숙성은 SUV보다 유리",
+  "pros":["연비 최고","조용하고 편한 장거리","중고 시세 강함"],
+  "cons":["지붕이 낮아 카시트 두 개 태우고 내리기가 SUV보다 불편","트렁크 높이가 낮아 큰 유모차는 빠듯할 수 있음"],
+  "family":"아이 둘 육아기 메인 카로는 SUV보다 불편. 아이가 크면 만족도가 올라가는 차.",
+  "testdrive":"유모차를 실제로 실어보고, 아기를 안고 2열 카시트에 앉히는 동작 확인",
+  "s":{"drive":8,"as":10,"nonCN":10,"space":5,"price":6,"eco":10,"resale":9,"mature":9}},
+ {"id":"k8","name":"K8 하이브리드","short":"K8 HEV","maker":"기아","type":"준대형 세단 · HEV","status":"판매 중 (2026년형 기준)","price":"4,206만~5,052만원","priceMin":4206,
+  "power":"1.6 터보 하이브리드, 시스템 230마력","eff":"복합 18.1km/L","dims":[5050,1875,1455,2895],"seats":"5인승","made":"국내 생산 (기아)","china":"없음",
+  "service":"전국 최다 정비망","warranty":"일반 3년/6만km, 하이브리드 전용부품 10년/20만km",
+  "drive":"그랜저와 같은 뼈대. 세팅은 비슷하고 가격이 더 낮음",
+  "pros":["그랜저보다 600만원가량 저렴","연비 우수","정비 편의"],
+  "cons":["세단이라 육아기 실용성은 SUV보다 낮음","그랜저보다 중고 시세는 약함"],
+  "family":"그랜저와 같은 판단. 세단을 고집한다면 가성비 쪽 선택.",
+  "testdrive":"그랜저와 같은 확인 항목",
+  "s":{"drive":7,"as":10,"nonCN":10,"space":5,"price":7,"eco":9,"resale":7,"mature":9}}
+],
+"reviews": [
+ {"date":"2026-12-12","car":"sorento","kind":"가격 변경","src":"오토트리뷴","url":"https://www.autotribune.co.kr/news/articleView.html?idxno=48089","sum":"12월 조건: 9월 생산 재고차에 재고 할인 150만원과 특별 혜택 150만원이 붙어 바로 300만원 인하. 금융·멤버십·대차 혜택을 모두 더하면 최대 440만원이고, 하이브리드 2WD 프레스티지 기준 실구매가 약 3,523만원."},
+ {"date":"2026-12-12","car":"sorento","kind":"출고","src":"오토트리뷴","url":"https://www.autotribune.co.kr/news/articleView.html?idxno=48087","sum":"기아 12월 납기표에서 쏘렌토 하이브리드 출고 대기는 4~5주. 지금 새로 주문하면 12월 31일 반출이 빠듯하므로, 개소세 감면을 받으려면 이미 생산된 재고차를 골라야 함."},
+ {"date":"2026-12","car":"sorento","kind":"가격 변경","src":"현대캐피탈","url":"https://www.hyundaimotorgroup.com/ko/news/hyundai-capital-kia-december-car-financing-promotion","sum":"12월 쏘렌토 하이브리드 선수금 25% 이상이면 최대 48개월 무이자 할부, 2,000대 선착순."},
+ {"date":"2026-12-10","car":"rexton","kind":"기술 공개","src":"세계일보","url":"https://www.segye.com/newsView/20261210517300","sum":"KGM 기술 프리뷰. 32.4kWh 배터리로 전기 141km, 총 1,191km 주행. 세부 사양은 12월 중, 출시는 1월."},
+ {"date":"2026-11-23","car":"electra","kind":"가격 확정","src":"파이낸셜뉴스","url":"https://www.fnnews.com/news/202611230951506986","sum":"트림 4종(어반 4,360 / 모던 4,710 / 리저브 4,960 / 프리미어 5,299만원), 옵션 없이 트림 단일가."},
+ {"date":"2026-11-23","car":"rexton","kind":"제원 일부","src":"뉴스와이","url":"https://www.news-wa.com/article/automobiles/new-car/2026/11/23/20261123500064","sum":"티저에서 전장 4,810mm, 휠베이스 2,800mm 공개. 사륜 모델 출력은 매체마다 다르게 보도되어 공식 발표 대기."},
+ {"date":"2026-10-18","car":"electra","kind":"실차 리뷰","src":"뉴스투데이","url":"https://www.news2day.co.kr/article/20261018500042","sum":"미국 브랜드지만 실내 구성과 분위기에서 중국 모델 색이 강하게 느껴진다는 현장 평."},
+ {"date":"2026-10","car":"electra","kind":"현장 리뷰","src":"오토트리뷴","url":"https://www.autotribune.co.kr/news/articleView.html?idxno=46524","sum":"2열 편의 장비와 시트를 높게 평가. 룸미러에 자동 눈부심 방지·하이패스가 없는 점, 고정식 유리 지붕은 아쉬움."},
+ {"date":"2026-10-01","car":"electra","kind":"실차 리뷰","src":"탑라이더","url":"https://www.top-rider.com/article/view/trd202610010002","sum":"실내 소재와 고급감이 가격 대비 인상적이라는 첫인상."},
+ {"date":"2026-09-01","car":"koleos","kind":"연식 변경","src":"지디넷코리아","url":"https://zdnet.co.kr/view?no=20260901100208","sum":"2027년형 출시. 주력 아이코닉 트림 45만원 인하, 화이트 한정판 '에뚜알' 추가."},
+ {"date":"2026","car":"filante","kind":"시승기","src":"오토뷰","url":"https://www.autoview.co.kr/ko-kr/articles/102205","sum":"테크노 트림 시승. 가격 대비 기본기 균형이 좋고 공간·편의, 조향 완성도, 고속 안정성을 장점으로 꼽음."},
+ {"date":"2026","car":"palisade","kind":"시승기","src":"아이뉴스24","url":"https://www.inews24.com/view/blogger/1839130","sum":"공인 14.1km/L로 가솔린(9.7km/L)보다 크게 개선. 한 번 주유로 1,000km 이상 주행 가능하다는 평."}
+],
+"changelog": [
+ {"date":"2026-12-13","text":"페이지 생성. 후보 8종 정리, 하이브리드 개소세 감면 종료(12/31) 반영, 팰리세이드 HEV를 추가 후보로 넣음."},
+ {"date":"2026-12-13","text":"쏘렌토 하이브리드 12월 납기(4~5주), 9월 생산 재고차 300만원 할인, 48개월 무이자 할부 조건 추가."}
+]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(D.cars.map(c=>[c.id,c]));
+let W={...D.presets.me};
+try{const s=JSON.parse(localStorage.getItem('carW')||'null');if(s)W={...W,...s}}catch(e){}
+
+const now=new Date(),end=new Date(now.getFullYear(),11,31);
+const days=Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$('f-days').textContent=days>=0&&now.getFullYear()===2026?days+'일':'종료';
+$('updated').textContent=D.updated;
+
+function weights(){
+ $('weights').innerHTML=D.criteria.map(c=>`<label for="w-${c.k}">${esc(c.n)}<input type="range" id="w-${c.k}" min="0" max="5" step="1" value="${W[c.k]}"><output id="o-${c.k}">${W[c.k]}</output></label>`).join('');
+ D.criteria.forEach(c=>$('w-'+c.k).addEventListener('input',e=>{W[c.k]=+e.target.value;$('o-'+c.k).textContent=W[c.k];save();rank()}));
+}
+function save(){try{localStorage.setItem('carW',JSON.stringify(W))}catch(e){}}
+function score(c){let t=0,m=0;for(const k in W){t+=W[k]*(c.s[k]||0);m+=W[k]*10}return m?Math.round(t/m*100):0}
+function rank(){
+ const r=D.cars.map(c=>({c,v:score(c)})).sort((a,b)=>b.v-a.v);
+ $('rank').innerHTML=r.map((x,i)=>`<div class="row${i===0?' top':''}"><span class="n">${esc(x.c.short)}</span><span class="bar"><i style="width:${x.v}%"></i></span><span class="s">${x.v}</span></div>`).join('');
+}
+function preset(p){W={...D.presets[p]};save();weights();rank()}
+$('preset-me').addEventListener('click',()=>preset('me'));
+$('preset-money').addEventListener('click',()=>preset('money'));
+$('preset-even').addEventListener('click',()=>preset('even'));
+
+let cf='all';
+function chips(el,cur,fn,extra){
+ const items=[['all','전체'],...extra];
+ el.innerHTML=items.map(([k,n])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>fn(b.dataset.k)));
+}
+const groups=[['suv','SUV 하이브리드'],['phev','PHEV'],['sedan','세단'],['nocn','중국 연관 없음']];
+const inGroup=(c,g)=>g==='all'||(g==='suv'&&/SUV|크로스오버/.test(c.type)&&/HEV/.test(c.type)&&!/PHEV/.test(c.type))||(g==='phev'&&/PHEV/.test(c.type))||(g==='sedan'&&/세단/.test(c.type))||(g==='nocn'&&c.china==='없음');
+function cars(){
+ chips($('chips'),cf,k=>{cf=k;cars()},groups);
+ $('carlist').innerHTML=D.cars.filter(c=>inGroup(c,cf)).map(c=>{
+  const d=c.dims;
+  const cn=c.china==='없음'?'<span class="tag g">중국 연관 없음</span>':(/중국 생산/.test(c.made)?'<span class="tag r">중국 생산</span>':'<span class="tag r">중국 기술 일부</span>');
+  return `<article class="car" id="car-${esc(c.id)}"><header><h3>${esc(c.name)}</h3><small>${esc(c.maker)}</small></header>
+  <div><span class="tag">${esc(c.type)}</span><span class="tag">${esc(c.status)}</span>${cn}</div>
+  <div class="price">${esc(c.price)}</div>
+  <dl><dt>파워트레인</dt><dd>${esc(c.power)}</dd><dt>연비·주행거리</dt><dd>${esc(c.eff)}</dd>
+  <dt>크기</dt><dd>${d[0].toLocaleString()} × ${d[1].toLocaleString()} × ${d[2]?d[2].toLocaleString():'미공개'}mm, 휠베이스 ${d[3].toLocaleString()}mm · ${esc(c.seats)}</dd>
+  <dt>생산·출처</dt><dd>${esc(c.made)}. ${c.china==='없음'?'':esc(c.china)}</dd>
+  <dt>AS</dt><dd>${esc(c.service)}</dd><dt>보증</dt><dd>${esc(c.warranty)}</dd><dt>주행감</dt><dd>${esc(c.drive)}</dd></dl>
+  <div class="pc"><div><h4>좋은 점</h4><ul>${c.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>아쉬운 점</h4><ul>${c.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="fam"><b>아이 둘 가족 기준</b> ${esc(c.family)}</div>
+  <div class="td"><b>시승 포인트</b> ${esc(c.testdrive)}</div>
+  <div class="sc">${D.criteria.map(k=>`<div>${esc(k.n)} ${c.s[k.k]}<span><i style="width:${c.s[k.k]*10}%"></i></span></div>`).join('')}</div>
+  </article>`}).join('');
+}
+function table(){
+ const rows=[['가격','price'],['차급','type'],['파워트레인','power'],['연비','eff'],['좌석','seats'],['생산','made'],['AS','service'],['보증','warranty'],['상태','status']];
+ $('cmp').className='';
+ $('cmp').innerHTML=`<thead><tr><th>항목</th>${D.cars.map(c=>`<th>${esc(c.short)}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,k])=>`<tr><th>${n}</th>${D.cars.map(c=>`<td>${esc(c[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function sizes(){
+ const max=5100,min=4400;
+ $('sizes').innerHTML=[...D.cars].sort((a,b)=>b.dims[0]-a.dims[0]).map(c=>{
+  const L=(c.dims[0]-min)/(max-min)*100,WB=(c.dims[3]-2700)/300*100;
+  return `<div class="row"><span class="n">${esc(c.short)}</span><span class="bar"><i style="width:${L}%"></i><i class="wb" style="width:${WB}%"></i></span><span class="s">${(c.dims[0]/1000).toFixed(2)}m<br><small>${(c.dims[3]/1000).toFixed(2)}m</small></span></div>`}).join('')+'<small>검은 막대는 전장(4.4~5.1m 구간), 빨간 선은 휠베이스(2.7~3.0m 구간)를 늘려 보여 차이를 키운 것입니다. 오른쪽 숫자가 실제 값입니다.</small>';
+}
+let rf='all';
+function reviews(){
+ chips($('rchips'),rf,k=>{rf=k;reviews()},D.cars.filter(c=>D.reviews.some(r=>r.car===c.id)).map(c=>[c.id,c.short]));
+ const list=[...D.reviews].filter(r=>rf==='all'||r.car===rf).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('revlist').innerHTML=list.map(r=>`<article><span class="mute">${esc(r.date)}</span><b>${esc(byId[r.car]?.short||r.car)}<br><small>${esc(r.kind)}</small></b><div>${esc(r.sum)} <a href="${esc(r.url)}">${esc(r.src)} 원문</a></div></article>`).join('')||'<p class="mute">아직 기록이 없습니다.</p>';
+}
+function log(){$('changelog').innerHTML=[...D.changelog].reverse().map(l=>`<article><span class="mute">${esc(l.date)}</span><b>갱신</b><div>${esc(l.text)}</div></article>`).join('')}
+weights();rank();cars();table();sizes();reviews();log();
+}
+</script>
+</body>
+</html>
